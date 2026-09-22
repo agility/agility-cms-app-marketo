@@ -1,0 +1,55 @@
+{
+	"name": "Marketo Forms",
+	"version": "0.1.0",
+	"__sdkVersion": "2.0.0",
+	"description": "Put an Adobe Marketo Engage form on a page without pasting an ID. Editors browse the forms in your Marketo instance and pick one; the field stores everything the front end needs to embed it.",
+	"documentationLink": "https://github.com/agility/agility-cms-app-marketo",
+	"configValues": [
+		{
+			"label": "REST endpoint",
+			"name": "restEndpoint",
+			"type": "string",
+			"description": "From Marketo: Admin > Integration > Web Services > REST API. Looks like https://123-ABC-456.mktorest.com/rest"
+		},
+		{
+			"label": "Client ID",
+			"name": "clientId",
+			"type": "string",
+			"description": "From Marketo: Admin > Integration > LaunchPoint > View Details on your API-only service."
+		},
+		{
+			"label": "Client secret",
+			"name": "clientSecret",
+			"type": "string",
+			"description": "From the same LaunchPoint service. Visible to instance admins and to this app — use a service whose role is limited to Read-Only Assets."
+		},
+		{
+			"label": "Munchkin ID",
+			"name": "munchkinId",
+			"type": "string",
+			"description": "Your account ID, e.g. 123-ABC-456. Admin > Integration > Munchkin."
+		},
+		{
+			"label": "Forms embed base URL",
+			"name": "formsBaseUrl",
+			"type": "string",
+			"description": "Copy this from the embed code Marketo shows on any form — the host in MktoForms2.loadForm(). It is NOT the REST host. Usually //123-ABC-456.mktoweb.com, but pods and custom landing-page domains differ."
+		}
+	],
+	"capabilities": {
+		"fields": [
+			{
+				"name": "marketo-form",
+				"label": "Marketo Form",
+				"description": "Pick a form from your Marketo instance. Stores the form ID plus the embed settings the front end needs."
+			}
+		],
+		"modals": [
+			{
+				"name": "marketo-form-browser",
+				"label": "Choose a Marketo form",
+				"description": "Search and pick from the forms in your Marketo instance."
+			}
+		]
+	}
+}
