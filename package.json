@@ -3,6 +3,8 @@
 	"version": "0.1.0",
 	"private": true,
 	"description": "Marketo Forms - an Agility CMS custom field for picking an Adobe Marketo Engage form and embedding it on a page.",
+	"license": "MIT",
+	"author": "Agility CMS",
 	"engines": {
 		"node": ">=20.0.0"
 	},

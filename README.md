@@ -141,3 +141,7 @@ There are no tests. Anything touching field behaviour should be driven through
   trademark, used to identify what the integration connects to.
 - Marketo stopped accepting `access_token` as a query parameter on
   31 August 2026. This app uses the `Authorization: Bearer` header.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
