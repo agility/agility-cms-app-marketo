@@ -1,5 +1,7 @@
 import "server-only"
 
+import { createHash } from "node:crypto"
+
 import { formsUrl, identityTokenUrl, type MarketoCredentials } from "./marketo-config"
 import type { MarketoForm } from "./marketo-types"
 
@@ -54,7 +56,15 @@ const tokenCache = new Map<string, CachedToken>()
 /** A minute of slack, so a token cannot expire in flight. */
 const EXPIRY_MARGIN_MS = 60_000
 
-const cacheKey = (credentials: MarketoCredentials) => `${credentials.host}|${credentials.clientId}`
+/**
+ * A token is cached for the exact credentials that earned it, secret included,
+ * so a cached token is only ever handed to a request that could have fetched
+ * it. The secret goes in as a hash so the key is safe to keep around.
+ */
+const cacheKey = (credentials: MarketoCredentials) => {
+	const secret = createHash("sha256").update(credentials.clientSecret).digest("hex")
+	return `${credentials.host}|${credentials.clientId}|${secret}`
+}
 
 const getAccessToken = async (credentials: MarketoCredentials, forceRefresh = false): Promise<string> => {
 	const key = cacheKey(credentials)
